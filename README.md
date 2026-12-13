@@ -4,6 +4,7 @@ An AI-powered weather assistant that provides real-time weather information usin
 
 This project integrates **Groq LLM, OpenWeatherMap API, Python, and Gradio** to create an intelligent weather assistant capable of understanding user questions and retrieving live weather data through AI function calling.
 
+Visit: [AgentClimate](https://agentclimate-3.onrender.com/)
 ## 🚀 Features
 
 - 🌍 Get real-time weather information for cities worldwide
