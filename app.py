@@ -1,18 +1,18 @@
 import os
 import json
 import requests
-from google.colab import userdata
+
 from groq import Groq
 import gradio as gr
 
 # Initialize the Groq Client using your credentials
 client = Groq(
-    api_key=userdata.get('GROQ_API_KEY')
+    api_key=os.environ.get('GROQ_API_KEY')
 )
 
 # 1. Weather Tool function
 def get_weather(location):
-    api_key = userdata.get("WEATHER_KEY")
+    api_key = os.environ.get("WEATHER_KEY")
     url = f"http://api.openweathermap.org/data/2.5/weather?q={location}&units=metric&appid={api_key}"
     try:
         response = requests.get(url)
@@ -113,4 +113,7 @@ demo = gr.Interface(
 )
 
 # Run interface inside notebook
-demo.launch(debug=True)
+ demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 7860))
+    )
